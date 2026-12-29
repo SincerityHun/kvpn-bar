@@ -1,39 +1,30 @@
-# KVPN Bar 0.3.0
+# KVPN Bar
 
-기존 [kaist-openconnect](https://github.com/predict-woo/kaist-openconnect)와 함께 쓰는 macOS 메뉴바 앱 및 CLI입니다. 비공식 프로젝트이며 KAIST의 공식 배포판이 아닙니다.
+macOS 메뉴바에서 KAIST VPN 연결 상태와 예상 만료 시각을 확인하고, 다시 연결하거나 연결을 종료할 수 있습니다. [kaist-openconnect](https://github.com/predict-woo/kaist-openconnect)를 사용하는 비공식 앱이며 터미널 명령도 제공합니다.
 
 ## Homebrew로 설치
 
-이 저장소와 [설치용 Tap](https://github.com/SincerityHun/homebrew-tap) 모두에 GitHub 읽기 권한이 필요합니다. macOS 13 이상, Homebrew, Swift 5.9 이상과 호환되는 Xcode 또는 Command Line Tools를 준비하세요. 설치할 때 Mac에서 소스를 빌드하고 로컬 서명합니다.
-
-비공개 소스를 내려받으려면 [Homebrew의 Git 인증 안내](https://docs.brew.sh/FAQ#how-do-i-authenticate-private-git-source-downloads)에 따라 GitHub CLI로 인증하세요. GitHub CLI가 없으면 `brew install gh`로 설치하세요. 이미 로그인되어 있으면 로그인 단계는 건너뜁니다. `setup-git`은 GitHub.com에 대한 Git 인증 도우미를 설정합니다.
-
 ```sh
-gh auth status --hostname github.com
-gh auth login --hostname github.com --git-protocol https
-gh auth setup-git --hostname github.com
-```
-
-설치 시 이 패키지만 신뢰하도록 지정합니다. 구버전 Homebrew에서 `brew trust`를 지원하지 않으면 해당 줄을 생략하세요.
-
-```sh
-brew tap sincerityhun/tap
-brew trust --formula sincerityhun/tap/kvpn-bar
 brew install sincerityhun/tap/kvpn-bar
-kvpn-bar menu
 ```
 
-메뉴바 방패 아이콘에서 연결하세요. `kvpn-bar menu`는 별도 상태 창도 엽니다. Homebrew가 OpenConnect, tmux, Python과 인증용 원본 프로그램을 준비합니다. 원본의 별도 설치가 필요 없고 기존 `kvpn` 명령을 변경하지 않습니다. 앱은 Homebrew 설치 경로에 있으므로 응용 프로그램 폴더에 직접 복사할 필요가 없습니다.
+macOS 13 이상, [Homebrew](https://brew.sh/), Swift 5.9 이상을 지원하는 Xcode 또는 Command Line Tools가 필요합니다. Homebrew가 OpenConnect, tmux, Python과 인증 클라이언트를 설치하고 Mac에서 앱을 빌드합니다. 기존 `kvpn` 명령과 저장된 설정은 그대로 유지됩니다.
 
-- 업데이트 전 메뉴바에서 앱을 종료한 후 `brew update`, `brew upgrade sincerityhun/tap/kvpn-bar`, `kvpn-bar menu`를 순서대로 실행하세요.
-- 삭제하려면 관리 중인 연결을 종료하고 로그인 시 자동 실행을 끈 후 앱을 종료하고 `brew uninstall kvpn-bar`를 실행하세요. 상태 기록과 원본 로그인 정보는 유지됩니다.
-- 0.2.x 로컬 설치가 있다면 기존 소스 폴더에서 `./scripts/install.sh --restore`로 원래 명령을 복원할 수 있습니다. 이전 앱을 종료한 뒤 새 앱을 실행하세요.
+## 처음 연결하기
 
-## 지금 사용하기
+1. 터미널에서 `kvpn-bar menu`를 실행해 상태 창을 엽니다.
+2. **KAIST VPN 연결**을 누르고 터미널 안내에 따라 로그인과 2차 인증을 마칩니다.
+3. 메뉴바의 방패 아이콘을 눌러 연결 상태를 확인합니다. 만료 30분 전 알림은 톱니바퀴를 눌러 켤 수 있습니다.
 
-메뉴바에 자리가 부족해 방패 아이콘을 찾을 수 없으면 터미널에서 `kvpn-bar menu`를 실행하세요. 앱이 이미 실행 중일 때 Finder에서 앱을 다시 열어도 별도 상태 창이 표시됩니다. 노치가 있는 화면에서는 오른쪽에 배치하고, 공간이 부족하면 시간 표시를 자동으로 줄입니다.
+![KVPN Bar 연결 화면의 실행 시간, 송수신량, 예상 만료 시각과 설정 화면의 알림 옵션](docs/kvpn-bar.png)
 
-방패 아이콘을 누르면 클릭한 화면의 메뉴바 아래에 상태 창이 열립니다. 방패를 다시 누르거나 Esc를 누르면 닫힙니다. 여기에서 연결 상태, OpenConnect 실행 시간, 인터페이스와 누적 수신·송신량을 확인할 수 있습니다. 눈 모양 버튼으로 가려진 VPN 주소를 표시합니다. 시간은 시·분 단위로 표시되며, 팝오버에는 초까지 표시됩니다.
+*예시 데이터로 표시한 연결 상태(왼쪽)와 설정(오른쪽)입니다. 예상 만료 시각은 접속 시간 설정을 기준으로 계산합니다.*
+
+## 메뉴바에서 연결 관리하기
+
+방패 아이콘이 보이지 않으면 터미널에서 `kvpn-bar menu`를 실행하세요. 앱이 이미 실행 중일 때 Finder에서 앱을 다시 열어도 별도 상태 창이 표시됩니다. 노치가 있는 화면에서는 오른쪽에 배치하고, 공간이 부족하면 시간 표시를 자동으로 줄입니다.
+
+방패 아이콘을 누르면 클릭한 화면의 메뉴바 아래에 상태 창이 열립니다. 방패를 다시 누르거나 Esc를 누르면 닫힙니다. 여기에서 연결 상태, OpenConnect 실행 시간, 인터페이스와 누적 수신·송신량을 확인할 수 있습니다. 눈 모양 버튼으로 가려진 VPN 주소를 표시합니다. 메뉴바에는 실행 시간이 시·분 단위로, 상태 창에는 초 단위까지 표시됩니다.
 
 - **외부 연결 · 읽기 전용**은 기존에 실행 중인 VPN입니다. 원래 연결을 시작한 터미널에서 관리하세요. 이 앱은 외부 프로세스를 종료하지 않습니다.
 - **연결 안 됨**일 때 메뉴에서 **KAIST VPN 연결**을 누르면 Apple 터미널이 열립니다. 계정, 2차 인증, 관리자 인증을 원래 kvpn의 안내에 따라 완료하세요. 터널이 확인되고 tmux가 분리되면 터미널을 닫아도 됩니다. 로그인 중에는 Control-C로 취소할 수 있습니다.
@@ -69,6 +60,12 @@ kvpn-bar menu
 예상 만료 전 마지막 30분에 메뉴바가 경고 아이콘으로 바뀝니다. 설정에서 **만료 30분 전 및 상태 변경 알림**을 켜고 macOS에서 허용하면 앱이 실행 중일 때 알림도 보냅니다. 알림을 누르면 상태 창을 엽니다. 자동 연장과 무인 재로그인은 수행하지 않습니다. 알림 설정에서 고른 실행 시간에 도달하면 앱이 실행 중인 동안 한 번 알려줍니다. 지난 시점의 알림을 소급해 보내지 않습니다.
 
 앱과 CLI는 Swift 코어를 공유합니다. 관리 연결에는 별도 tmux 서버를 사용하며, 종료 전 해당 터미널과 OpenConnect 프로세스의 상위 프로세스 관계를 확인합니다. 상태 변경 기록은 사용자 전용 폴더 `~/Library/Application Support/KVPNBar`에 시각과 상태 이름만 최대 200건 저장합니다. 기록은 앱이나 연결 관리 명령이 관찰한 시점에만 남습니다.
+
+## 업데이트 및 삭제
+
+- 업데이트 전 메뉴바에서 앱을 종료한 후 `brew update`, `brew upgrade sincerityhun/tap/kvpn-bar`, `kvpn-bar menu`를 순서대로 실행하세요.
+- 삭제하려면 관리 중인 연결을 종료하고 로그인 시 자동 실행을 끈 후 앱을 종료하고 `brew uninstall kvpn-bar`를 실행하세요. 상태 기록과 원본 로그인 정보는 유지됩니다.
+- 0.2.x 로컬 설치가 있다면 기존 소스 폴더에서 `./scripts/install.sh --restore`로 원래 명령을 복원할 수 있습니다. 이전 앱을 종료한 뒤 새 앱을 실행하세요.
 
 ## 개발용 빌드
 
