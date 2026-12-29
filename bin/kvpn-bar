@@ -1,0 +1,8 @@
+#!/bin/zsh
+set -eu
+cli="${0:A:h:h}/dist/KVPN Bar.app/Contents/MacOS/kvpnctl"
+if [[ ! -x "$cli" ]]; then
+    echo "먼저 scripts/build.sh를 실행하세요." >&2
+    exit 1
+fi
+exec "$cli" "$@"
