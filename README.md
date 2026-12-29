@@ -8,6 +8,8 @@ macOS 메뉴바에서 KAIST VPN 연결 상태와 예상 만료 시각을 확인�
 brew install sincerityhun/tap/kvpn-bar
 ```
 
+처음 설치할 때 Homebrew가 신뢰 여부를 물으면 패키지 이름이 `sincerityhun/tap/kvpn-bar`인지 확인하고 진행하세요.
+
 macOS 13 이상, [Homebrew](https://brew.sh/), Swift 5.9 이상을 지원하는 Xcode 또는 Command Line Tools가 필요합니다. Homebrew가 OpenConnect, tmux, Python과 인증 클라이언트를 설치하고 Mac에서 앱을 빌드합니다. 기존 `kvpn` 명령과 저장된 설정은 그대로 유지됩니다.
 
 ## 처음 연결하기
