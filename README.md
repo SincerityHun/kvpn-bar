@@ -4,9 +4,21 @@
 
 ## Homebrew로 설치
 
-두 비공개 저장소에 대한 GitHub 읽기 권한이 필요합니다. macOS 13 이상, Homebrew, Swift 5.9 이상과 호환되는 Xcode 또는 Command Line Tools를 준비하세요. 설치할 때 Mac에서 소스를 빌드하고 로컬 서명합니다.
+이 저장소와 [설치용 Tap](https://github.com/SincerityHun/homebrew-tap) 모두에 GitHub 읽기 권한이 필요합니다. macOS 13 이상, Homebrew, Swift 5.9 이상과 호환되는 Xcode 또는 Command Line Tools를 준비하세요. 설치할 때 Mac에서 소스를 빌드하고 로컬 서명합니다.
+
+비공개 소스를 내려받으려면 [Homebrew의 Git 인증 안내](https://docs.brew.sh/FAQ#how-do-i-authenticate-private-git-source-downloads)에 따라 GitHub CLI로 인증하세요. GitHub CLI가 없으면 `brew install gh`로 설치하세요. 이미 로그인되어 있으면 로그인 단계는 건너뜁니다. `setup-git`은 GitHub.com에 대한 Git 인증 도우미를 설정합니다.
 
 ```sh
+gh auth status --hostname github.com
+gh auth login --hostname github.com --git-protocol https
+gh auth setup-git --hostname github.com
+```
+
+설치 시 이 패키지만 신뢰하도록 지정합니다. 구버전 Homebrew에서 `brew trust`를 지원하지 않으면 해당 줄을 생략하세요.
+
+```sh
+brew tap sincerityhun/tap
+brew trust --formula sincerityhun/tap/kvpn-bar
 brew install sincerityhun/tap/kvpn-bar
 kvpn-bar menu
 ```
